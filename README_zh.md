@@ -59,8 +59,6 @@ ZHS 是一个针对智慧树平台的自动学习工具，支持知到共享课�
 
 ### 步骤
 
-在 WSL（Ubuntu 等 Linux 发行版）中安装 Git、Python 3.13 或 3.14 和 [uv](https://docs.astral.sh/uv/)，然后克隆仓库并安装依赖：
-
 ```bash
 # 克隆仓库
 git clone <repo-url>
@@ -78,8 +76,6 @@ uv sync --dev
 zhs --help
 ```
 
-如需从 Windows 迁移现有登录与运行数据，先在 WSL 克隆并安装项目，再将 Windows 项目中的 `.zhs/` 复制到 WSL 新克隆仓库根目录下的 `.zhs/`。该目录包含配置、Cookie、缓存和课程状态，不会由 Git 跟踪；请勿将其提交到仓库。日志位于 `logs/`，同样仅保留在本机。
-
 ## 快速开始
 
 ### 1. 初始化配置
@@ -88,7 +84,7 @@ zhs --help
 zhs init
 ```
 
-在当前工作目录下的 `.zhs/` 创建数据目录与默认 `config.toml` 配置文件。开发时建议从仓库根目录运行 `zhs` 命令。
+在 `~/.zhs/` 下创建目录结构与默认 `config.toml` 配置文件。
 
 ### 2. 扫码登录
 
@@ -96,7 +92,7 @@ zhs init
 zhs login
 ```
 
-程序会生成二维码图片并保存到当前工作目录下的 `.zhs/qrcode.png`，使用智慧树 APP 扫码即可登录。Cookie 会自动保存在 `.zhs/` 中，下次运行无需重复登录。
+程序会生成二维码图片并保存到 `~/.zhs/qrcode.png`，使用智慧树 APP 扫码即可登录。Cookie 会自动保存，下次运行无需重复登录。
 
 如需在终端直接显示二维码：
 
@@ -110,7 +106,7 @@ zhs login --show-in-terminal
 zhs login --method password -u <账号> -p <密码>
 ```
 
-`-u` 与 `-p` 必须同时提供或都不提供；都不提供时使用当前工作目录下 `.zhs/config.toml` 的 `[login] account/password`，仍为空则交互输入。账号密码登录需要启用验证码自动求解（`[captcha] enabled = true` 且 `fp` 有效），一次命令只提交一次，不重试。
+`-u` 与 `-p` 必须同时提供或都不提供；都不提供时使用 `~/.zhs/config.toml` 的 `[login] account/password`，仍为空则交互输入。账号密码登录需要启用验证码自动求解（`[captcha] enabled = true` 且 `fp` 有效），一次命令只提交一次，不重试。
 
 也可以在配置中开启自动登录：Cookie 缺失或失效时，用 `[login]` 中保存的账号密码自动登录一次。
 

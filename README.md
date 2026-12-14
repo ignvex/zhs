@@ -61,8 +61,6 @@ ZHS is an auto-learning tool for the Zhihuishu platform, supporting three types 
 
 ### Steps
 
-In WSL (such as Ubuntu), install Git, Python 3.13 or 3.14, and [uv](https://docs.astral.sh/uv/). Then clone the repository and install dependencies:
-
 ```bash
 # Clone the repository
 git clone <repo-url>
@@ -80,8 +78,6 @@ After installation, the `zhs` command is ready to use:
 zhs --help
 ```
 
-To migrate existing login and runtime data from Windows, first clone the repository and install dependencies in WSL. Then copy `.zhs/` from the Windows project into the root of the new WSL clone. This untracked directory contains configuration, cookies, caches, and course state. Keep it out of Git. Logs under `logs/` are also local-only.
-
 ## Quick Start
 
 ### 1. Initialize Configuration
@@ -90,7 +86,7 @@ To migrate existing login and runtime data from Windows, first clone the reposit
 zhs init
 ```
 
-Creates the data directory and default `config.toml` under `.zhs/` in the current working directory. Run `zhs` from the repository root during development.
+Creates directory structure and default `config.toml` configuration file under `~/.zhs/`.
 
 ### 2. QR Code Login
 
@@ -98,7 +94,7 @@ Creates the data directory and default `config.toml` under `.zhs/` in the curren
 zhs login
 ```
 
-The program generates a QR code image and saves it to `.zhs/qrcode.png` in the current working directory. Scan with the Zhihuishu app to login. Cookies are saved under `.zhs/` for subsequent runs.
+The program generates a QR code image and saves it to `~/.zhs/qrcode.png`. Scan with the Zhihuishu app to login. Cookies are automatically saved for subsequent runs.
 
 To display the QR code directly in terminal:
 
@@ -112,7 +108,7 @@ zhs login --show-in-terminal
 zhs login --method password -u <account> -p <password>
 ```
 
-`-u` and `-p` must be provided together or omitted together; when omitted, `[login] account/password` from `.zhs/config.toml` in the current working directory is used, and missing values are prompted interactively. Password login requires captcha solving (`[captcha] enabled = true` with a valid `fp`) and submits only once (no retry).
+`-u` and `-p` must be provided together or omitted together; when omitted, `[login] account/password` from `~/.zhs/config.toml` is used, and missing values are prompted interactively. Password login requires captcha solving (`[captcha] enabled = true` with a valid `fp`) and submits only once (no retry).
 
 You can also enable auto login: when cookies are missing or expired, ZHS logs in once with the configured credentials.
 
